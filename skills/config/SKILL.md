@@ -171,7 +171,6 @@ For rollout visualization/debugging, enable the trainer-side token export under 
 
 ```toml
 [trainer.experimental.token_export]
-interval = 1
 # Optional. Relative paths resolve under trainer.output_dir.
 path = "token_exports/sample.jsonl"
 ```
