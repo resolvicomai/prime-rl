@@ -184,7 +184,13 @@ Render one exported sequence as a standalone HTML page:
 uv run scripts/token_export_visualizer.py outputs/token_exports/rank_0.jsonl --tokenizer Qwen/Qwen3-0.6B -o /tmp/token_export.html
 ```
 
-The page decodes token ids with the tokenizer you pass, colors trainable token text by `mismatch_kl` on a red scale, groups chat-template roles when present, and shows token metrics in a structured hover table.
+Render every exported sequence in a directory as one navigable HTML page:
+
+```bash
+uv run scripts/token_export_visualizer.py outputs/token_exports --tokenizer Qwen/Qwen3-0.6B -o outputs/token_exports/index.html
+```
+
+The page decodes token ids with the tokenizer you pass, colors trainable token text by `mismatch_kl` on a red scale, groups chat-template roles when present, and shows token metrics in a structured hover table. Directory inputs imply all-records mode; for a single JSONL file, pass `--all-records` to embed every matching record instead of just one `--record-index`.
 
 ### RL rollout client defaults
 
